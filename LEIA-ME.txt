@@ -1,0 +1,30 @@
+BRASIL : 100 — Recrutamento STAFF
+
+ARQUIVOS
+- index.html: site público (GitHub Pages).
+- worker.js: endpoint seguro (Cloudflare Workers).
+
+IMPORTANTE
+Não coloque o URL secreto do Discord Webhook dentro do index.html ou em um repositório público.
+O webhook deve ser salvo como Secret no Cloudflare Worker.
+
+ETAPAS
+1. Crie um repositório público no GitHub, por exemplo: brasil-100-staff.
+2. Envie o arquivo index.html para a raiz do repositório.
+3. No GitHub: Settings > Pages > Deploy from a branch > main > /(root) > Save.
+4. Crie uma conta gratuita no Cloudflare e abra Workers & Pages.
+5. Crie um Worker e cole o conteúdo de worker.js no editor; faça Deploy.
+6. Nas configurações do Worker, abra Settings > Variables and Secrets.
+7. Adicione uma variável secreta chamada DISCORD_WEBHOOK_URL e cole nela o URL do webhook. Marque como Secret e salve.
+8. Copie o endereço público do Worker (termina em workers.dev).
+9. No index.html do GitHub, localize:
+   const WORKER_URL = "COLE_AQUI_A_URL_DO_WORKER";
+   Troque pelo URL público do Worker, mantendo as aspas. Salve a alteração.
+10. Aguarde o GitHub Pages atualizar e teste enviando uma candidatura de teste.
+
+SEGURANÇA
+- Nunca compartilhe o URL do webhook em chats ou no GitHub.
+- Se o webhook já foi publicado ou enviado a alguém, apague-o e crie outro no Discord.
+- Restrinja o canal 📋・inscrições-staff aos administradores que farão a análise.
+- O site coleta os dados informados no formulário; publique apenas o que você realmente precisa e não peça senhas.
+- A idade mínima configurada no formulário é 13 anos. Ajuste às regras aplicáveis ao seu servidor e à plataforma.

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasil : 100 👑 | Recrutamento STAFF</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--gold:#f5c451;--text:#f4f6fb;--muted:#aab6c9;--line:#2a3a55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#20385d 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 Arial,sans-serif}
+header{text-align:center;padding:48px 18px 28px}.crown{font-size:38px}h1{font-size:clamp(30px,6vw,48px);margin:8px 0;color:var(--gold)}header p{color:var(--muted);margin:6px auto;max-width:620px}
+main{width:min(780px,calc(100% - 28px));margin:0 auto 50px}.intro,.formbox,.notice{background:linear-gradient(145deg,var(--panel),#0e1726);border:1px solid var(--line);border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 14px 40px #0005}
+.intro p,.muted{color:var(--muted)}.section{margin:26px 0 12px;color:var(--gold);font-size:18px;border-bottom:1px solid var(--line);padding-bottom:8px}
+label{display:block;font-weight:700;margin:17px 0 7px}input,select,textarea{width:100%;background:#0a1220;border:1px solid #344762;border-radius:10px;padding:12px 13px;color:var(--text);font:inherit}
+textarea{min-height:90px;resize:vertical}.grid,.checks{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.checks{gap:10px;margin-top:8px}.checks label{font-weight:400;margin:0;background:#0a1220;border:1px solid var(--line);padding:10px;border-radius:9px}.checks input,.agree input{width:auto;margin-right:8px;accent-color:var(--gold)}
+button{border:0;border-radius:11px;background:var(--gold);color:#17120a;font-weight:800;font-size:16px;padding:14px 22px;cursor:pointer;width:100%;margin-top:22px}button:disabled{opacity:.6;cursor:wait}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:13px}.notice{display:none}.notice.ok{border-color:#398765}.notice.error{border-color:#b85b5b}
+footer{text-align:center;color:#71809a;font-size:13px;padding:0 16px 35px}@media(max-width:560px){.grid,.checks{grid-template-columns:1fr}.intro,.formbox,.notice{padding:18px}}
+</style></head>
+<body>
+<header><div class="crown">👑 👑</div><h1>BRASIL : 100</h1><p>RECRUTAMENTO OFICIAL • EQUIPE STAFF</p><p>Quer ajudar a comunidade a crescer? Preencha sua inscrição com sinceridade.</p></header>
+<main>
+<section class="intro"><h2>🛡️ Faça parte da equipe!</h2><p>Estamos procurando pessoas responsáveis, respeitosas e ativas. Responda com atenção. Sua candidatura será analisada pela administração.</p></section>
+<div class="notice" id="notice" role="status"></div>
+<form class="formbox" id="staffForm">
+<h2>📋 Formulário de inscrição</h2>
+<div class="section">1. Informações pessoais</div>
+<div class="grid">
+<div><label for="nome">Nome ou apelido *</label><input id="nome" required maxlength="60"></div>
+<div><label for="idade">Idade *</label><input id="idade" type="number" min="13" max="99" required></div>
+<div><label for="discord">Usuário do Discord *</label><input id="discord" required maxlength="80" placeholder="ex: usuario"></div>
+<div><label for="id">ID do Discord (opcional)</label><input id="id" maxlength="30" placeholder="ID numérico"></div>
+</div>
+<label for="tempo">Há quanto tempo está no servidor? *</label><select id="tempo" required><option value="">Selecione</option><option>Menos de 1 semana</option><option>1 semana a 1 mês</option><option>1 a 6 meses</option><option>Mais de 6 meses</option></select>
+<div class="section">2. Experiência e disponibilidade</div>
+<label for="exp">Você já foi STAFF em outro servidor? *</label><select id="exp" required><option value="">Selecione</option><option>Sim</option><option>Não</option></select>
+<label for="expdet">Conte sua experiência. Se não tiver, escreva “Ainda não tenho experiência”. *</label><textarea id="expdet" required maxlength="700"></textarea>
+<label>Em quais horários costuma estar disponível? *</label><div class="checks">
+<label><input type="checkbox" name="horario" value="Manhã">Manhã</label><label><input type="checkbox" name="horario" value="Tarde">Tarde</label><label><input type="checkbox" name="horario" value="Noite">Noite</label><label><input type="checkbox" name="horario" value="Madrugada">Madrugada</label></div>
+<label for="horas">Quantas horas por dia pode ajudar? *</label><select id="horas" required><option value="">Selecione</option><option>Menos de 1 hora</option><option>1 a 2 horas</option><option>2 a 4 horas</option><option>Mais de 4 horas</option></select>
+<div class="section">3. Conhecimentos de moderação</div>
+<label for="regras">Você conhece e aceita seguir as regras? *</label><select id="regras" required><option value="">Selecione</option><option>Sim</option><option>Preciso ler melhor</option></select>
+<label for="ferramentas">Quais ferramentas ou comandos de moderação conhece?</label><textarea id="ferramentas" maxlength="700" placeholder="Ex.: timeout, apagar mensagens, advertência..."></textarea>
+<label for="conflito">Dois membros começam a discutir e trocar ofensas. O que você faria? *</label><textarea id="conflito" required maxlength="900"></textarea>
+<label for="amigo">Um amigo seu quebra uma regra. Como você agiria? *</label><textarea id="amigo" required maxlength="900"></textarea>
+<label for="erro">E se outro STAFF aplicar uma punição injusta? *</label><textarea id="erro" required maxlength="900"></textarea>
+<div class="section">4. Perfil e compromisso</div>
+<label for="motivo">Por que devemos escolher você para STAFF? *</label><textarea id="motivo" required maxlength="1000"></textarea>
+<label for="qualidade">Qual é sua maior qualidade para trabalhar em equipe? *</label><textarea id="qualidade" required maxlength="600"></textarea>
+<label for="compromisso">Você entende que STAFF deve tratar todos igualmente e seguir as regras? *</label><select id="compromisso" required><option value="">Selecione</option><option>Sim, entendo e concordo</option><option>Não</option></select>
+<label for="extra">Quer acrescentar alguma informação? (opcional)</label><textarea id="extra" maxlength="700"></textarea>
+<label class="agree"><input type="checkbox" id="verdade" required>Confirmo que respondi com sinceridade e que as informações são verdadeiras. *</label>
+<button type="submit" id="send">Enviar candidatura</button><p class="note">* Campos obrigatórios. Enviar não garante aprovação.</p>
+</form></main><footer>BRASIL : 100 👑👑 • Recrutamento STAFF</footer>
+<script>
+/* Depois de publicar o Worker, substitua o endereço abaixo pelo URL dele. */
+const WORKER_URL = "COLE_AQUI_A_URL_DO_WORKER";
+const form=document.getElementById('staffForm'), notice=document.getElementById('notice'), send=document.getElementById('send');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const horarios=[...document.querySelectorAll('input[name="horario"]:checked')].map(x=>x.value);
+ if(!horarios.length){alert('Selecione pelo menos um horário disponível.');return;}
+ if(WORKER_URL.includes("COLE_AQUI")){show('O site ainda não foi conectado ao servidor de recebimento. Termine a configuração de publicação.',false);return;}
+ const data={};
+ for(const id of ['nome','idade','discord','id','tempo','exp','expdet','horas','regras','ferramentas','conflito','amigo','erro','motivo','qualidade','compromisso','extra'])data[id]=document.getElementById(id).value.trim();
+ data.horarios=horarios;
+ send.disabled=true;send.textContent='Enviando...';
+ try{
+  const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!r.ok)throw new Error('Não foi possível enviar. Tente novamente mais tarde.');
+  show('✅ Candidatura enviada! A administração do BRASIL : 100 recebeu sua inscrição. Obrigado!',true);
+  form.reset();
+ }catch(err){show('❌ Não foi possível enviar sua candidatura. Confira sua conexão ou tente novamente mais tarde.',false);}
+ finally{send.disabled=false;send.textContent='Enviar candidatura';}
+});
+function show(msg,ok){notice.textContent=msg;notice.className='notice '+(ok?'ok':'error');notice.style.display='block';notice.scrollIntoView({behavior:'smooth',block:'center'});}
+</script></body></html>
